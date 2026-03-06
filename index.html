@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toseef Arif — Electrician & Plumber</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow: #FFD600;
+      --cyan: #00C8FF;
+      --dark: #0A0A0F;
+      --panel: #12121A;
+      --card: #1A1A26;
+      --border: rgba(255,255,255,0.07);
+      --text: #E8E8F0;
+      --muted: #787890;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; opacity: 0.4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      color: #fff;
+    }
+    .nav-logo span { color: var(--yellow); }
+    .nav-links { display: flex; gap: 36px; }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-cta {
+      background: var(--yellow);
+      color: #000;
+      padding: 9px 22px;
+      border-radius: 2px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 140px 60px 80px 80px;
+      position: relative; z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,214,0,0.12);
+      border: 1px solid rgba(255,214,0,0.3);
+      border-radius: 2px;
+      padding: 6px 14px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 32px;
+      width: fit-content;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--yellow);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 7vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: #fff;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero-name .accent { color: var(--yellow); }
+
+    .hero-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 16px;
+      color: var(--muted);
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-title .sep { color: var(--cyan); margin: 0 10px; }
+
+    .hero-desc {
+      margin-top: 28px;
+      max-width: 420px;
+      line-height: 1.7;
+      color: #9090A8;
+      font-size: 1.05rem;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-stats {
+      display: flex; gap: 40px;
+      margin-top: 48px;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      line-height: 1;
+      color: var(--yellow);
+    }
+    .stat-num sup { font-size: 1.2rem; }
+    .stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .stat-divider { width: 1px; background: var(--border); }
+
+    .hero-actions {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      margin-top: 40px;
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+    .btn-primary {
+      background: var(--yellow);
+      color: #000;
+      padding: 14px 32px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 0.9rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; border-radius: 2px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255,214,0,0.3);
+    }
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 14px 32px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600; font-size: 0.9rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; border-radius: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* Hero Right — Visual Panel */
+    .hero-right {
+      position: relative; overflow: hidden;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,214,0,0.08) 0%, rgba(0,200,255,0.06) 100%);
+      z-index: 1;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,214,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,214,0,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      z-index: 0;
+    }
+    .hero-icon-display {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-icon-ring {
+      position: relative; width: 340px; height: 340px;
+    }
+    .icon-circle {
+      width: 340px; height: 340px; border-radius: 50%;
+      border: 1px solid rgba(255,214,0,0.15);
+      position: absolute; inset: 0;
+      animation: rotateSlow 20s linear infinite;
+    }
+    .icon-circle-inner {
+      width: 240px; height: 240px; border-radius: 50%;
+      border: 1px solid rgba(0,200,255,0.15);
+      position: absolute; top: 50px; left: 50px;
+      animation: rotateSlow 14s linear infinite reverse;
+    }
+    @keyframes rotateSlow { to { transform: rotate(360deg); } }
+    .icon-center {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex; gap: 20px;
+    }
+    .tool-icon {
+      width: 72px; height: 72px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .tool-icon.elec { border-color: rgba(255,214,0,0.3); }
+    .tool-icon.plumb { border-color: rgba(0,200,255,0.3); }
+    /* Floating orbit dots */
+    .orbit-dot {
+      position: absolute; width: 8px; height: 8px; border-radius: 50%;
+    }
+    .orbit-dot:nth-child(1) { background: var(--yellow); top: 10px; left: 50%; margin-left: -4px; }
+    .orbit-dot:nth-child(2) { background: var(--cyan); bottom: 10px; left: 50%; margin-left: -4px; }
+    .orbit-dot:nth-child(3) { background: var(--yellow); top: 50%; right: 10px; margin-top: -4px; }
+    .orbit-dot:nth-child(4) { background: var(--cyan); top: 50%; left: 10px; margin-top: -4px; }
+
+    /* diagonal separator */
+    .hero-sep {
+      position: absolute; bottom: -2px; left: 0; right: 0; z-index: 3;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SERVICES ─── */
+    .section { padding: 100px 80px; position: relative; z-index: 1; }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 64px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .service-card {
+      background: var(--card);
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--yellow);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card.plumb-card::before { background: var(--cyan); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { transform: translateY(-4px); }
+    .service-icon-wrap {
+      width: 56px; height: 56px;
+      background: rgba(255,214,0,0.08);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 24px;
+      border: 1px solid rgba(255,214,0,0.15);
+    }
+    .service-icon-wrap.blue {
+      background: rgba(0,200,255,0.08);
+      border-color: rgba(0,200,255,0.15);
+    }
+    .service-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.15rem;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      color: #fff; margin-bottom: 10px;
+    }
+    .service-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+    .service-num {
+      position: absolute; top: 28px; right: 28px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem; color: rgba(255,255,255,0.04);
+      letter-spacing: 0;
+    }
+
+    /* ─── WHY ME ─── */
+    .why-section {
+      padding: 100px 80px;
+      background: var(--panel);
+      position: relative; z-index: 1;
+      overflow: hidden;
+    }
+    .why-section::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,214,0,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .why-left {}
+    .why-features { list-style: none; margin-top: 40px; }
+    .why-features li {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      animation: fadeUp 0.6s ease both;
+    }
+    .why-features li:nth-child(1) { animation-delay: 0.1s; }
+    .why-features li:nth-child(2) { animation-delay: 0.2s; }
+    .why-features li:nth-child(3) { animation-delay: 0.3s; }
+    .why-features li:nth-child(4) { animation-delay: 0.4s; }
+    .why-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: rgba(255,214,0,0.1); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .why-feat-title { font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .why-feat-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+
+    /* Big right number panel */
+    .why-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+    .metric-box {
+      background: var(--card);
+      padding: 36px 28px;
+      position: relative; overflow: hidden;
+    }
+    .metric-box.accent-box {
+      background: var(--yellow);
+      grid-column: span 2;
+    }
+    .metric-big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      line-height: 1;
+      color: #fff;
+    }
+    .metric-box.accent-box .metric-big { color: #000; }
+    .metric-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .metric-box.accent-box .metric-label { color: rgba(0,0,0,0.6); }
+    .metric-sub {
+      color: var(--muted); font-size: 0.82rem; margin-top: 8px;
+    }
+    .metric-box.accent-box .metric-sub { color: rgba(0,0,0,0.55); }
+
+    /* ─── CONTACT SECTION ─── */
+    #contact {
+      padding: 100px 80px;
+      background: var(--dark);
+      position: relative; z-index: 1;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute; bottom: -300px; left: -300px;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,200,255,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 64px;
+    }
+    .contact-left p {
+      color: var(--muted); line-height: 1.7; margin-bottom: 40px;
+    }
+
+    /* Contact cards */
+    .contact-cards { display: flex; flex-direction: column; gap: 3px; }
+    .contact-card {
+      display: flex; align-items: center;
+      gap: 20px;
+      background: var(--card);
+      padding: 24px 28px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .contact-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      transition: transform 0.3s;
+      transform: scaleY(0);
+    }
+    .contact-card.call::before { background: #4ADE80; }
+    .contact-card.sms::before  { background: var(--yellow); }
+    .contact-card.wp::before   { background: #25D366; }
+    .contact-card:hover { transform: translateX(6px); border-color: rgba(255,255,255,0.15); }
+    .contact-card:hover::before { transform: scaleY(1); }
+    .contact-card.call:hover { box-shadow: 0 8px 32px rgba(74,222,128,0.1); }
+    .contact-card.sms:hover  { box-shadow: 0 8px 32px rgba(255,214,0,0.1); }
+    .contact-card.wp:hover   { box-shadow: 0 8px 32px rgba(37,211,102,0.1); }
+
+    .contact-icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .contact-card.call .contact-icon { background: rgba(74,222,128,0.12); }
+    .contact-card.sms  .contact-icon { background: rgba(255,214,0,0.12); }
+    .contact-card.wp   .contact-icon { background: rgba(37,211,102,0.12); }
+
+    .contact-info {}
+    .contact-action {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.1rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: #fff;
+    }
+    .contact-num {
+      font-size: 0.88rem; color: var(--muted);
+      font-family: 'Barlow', monospace;
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+    }
+    .contact-arrow {
+      margin-left: auto;
+      font-size: 1.2rem;
+      color: var(--muted);
+      transition: transform 0.25s, color 0.25s;
+    }
+    .contact-card:hover .contact-arrow { transform: translateX(4px); color: #fff; }
+
+    /* Right: info block */
+    .contact-right {}
+    .info-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 40px;
+      margin-bottom: 3px;
+    }
+    .info-block-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 20px;
+    }
+    .info-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row-label { color: var(--muted); }
+    .info-row-val { color: #fff; font-weight: 600; }
+    .avail-dot {
+      display: inline-block; width: 8px; height: 8px;
+      background: #4ADE80; border-radius: 50%; margin-right: 6px;
+      animation: pulse 2s infinite;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 32px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative; z-index: 1;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem; letter-spacing: 0.08em;
+      color: #fff;
+    }
+    .footer-logo span { color: var(--yellow); }
+    .footer-copy { color: var(--muted); font-size: 0.82rem; }
+    .footer-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 120px 32px 60px; }
+      .hero-right { height: 300px; }
+      .section, .why-section, #contact { padding: 72px 32px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .why-right { grid-template-columns: 1fr 1fr; }
+      .metric-box.accent-box { grid-column: span 2; }
+      footer { padding: 24px 32px; flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Toseef <span>Arif</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#why">Why Me</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Available for Work — Riyadh, Saudi Arabia</div>
+    <h1 class="hero-name">Toseef<br /><span class="accent">Arif</span></h1>
+    <div class="hero-title">
+      Electrician <span class="sep">&#9135;</span> Plumber
+    </div>
+    <p class="hero-desc">
+      Professional electrical installations, repairs, and plumbing solutions 
+      in Riyadh, Saudi Arabia — with precision craftsmanship and a commitment to safety, done right, on time.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10<sup>+</sup></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div>
+        <div class="stat-num">500<sup>+</sup></div>
+        <div class="stat-label">Projects Done</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div>
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Emergency Service</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Contact Now</a>
+      <a href="#services" class="btn-secondary">View Services</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-icon-display">
+      <div class="hero-icon-ring">
+        <div class="icon-circle">
+          <div class="orbit-dot"></div>
+          <div class="orbit-dot"></div>
+          <div class="orbit-dot"></div>
+          <div class="orbit-dot"></div>
+        </div>
+        <div class="icon-circle-inner"></div>
+        <div class="icon-center">
+          <div class="tool-icon elec">⚡</div>
+          <div class="tool-icon plumb">🔧</div>
+        </div>
+      </div>
+    </div>
+    <!-- Large background text -->
+    <div style="position:absolute;bottom:40px;right:30px;font-family:'Bebas Neue',sans-serif;font-size:9rem;color:rgba(255,255,255,0.025);line-height:1;pointer-events:none;user-select:none;">PRO</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-label">What I Do</div>
+  <h2 class="section-title">Services Offered</h2>
+  <p class="section-sub">From full electrical fit-outs to emergency plumbing — reliable, skilled, and fully equipped to handle any job.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon-wrap">⚡</div>
+      <div class="service-name">Electrical Wiring</div>
+      <p class="service-desc">Full home and commercial wiring installations. New builds, renovations, and rewiring projects done safely to code.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon-wrap">🔌</div>
+      <div class="service-name">Fault Finding & Repair</div>
+      <p class="service-desc">Rapid diagnosis and repair of electrical faults, short circuits, tripped breakers, and power outages.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon-wrap">💡</div>
+      <div class="service-name">Lighting & Fixtures</div>
+      <p class="service-desc">Installation of LED systems, chandeliers, outdoor lights, and smart lighting setups for any space.</p>
+    </div>
+    <div class="service-card plumb-card">
+      <div class="service-num">04</div>
+      <div class="service-icon-wrap blue">🚿</div>
+      <div class="service-name">Pipe Installation</div>
+      <p class="service-desc">Water supply and drain piping for kitchens, bathrooms, and full-building plumbing systems.</p>
+    </div>
+    <div class="service-card plumb-card">
+      <div class="service-num">05</div>
+      <div class="service-icon-wrap blue">🔧</div>
+      <div class="service-name">Leak Repair</div>
+      <p class="service-desc">Emergency pipe leak detection and repairs to prevent water damage and restore normal water pressure fast.</p>
+    </div>
+    <div class="service-card plumb-card">
+      <div class="service-num">06</div>
+      <div class="service-icon-wrap blue">🪠</div>
+      <div class="service-name">Drain & Blockage</div>
+      <p class="service-desc">Clearing blocked drains, sewage lines, and waste pipes using professional-grade equipment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section class="why-section" id="why">
+  <div class="why-grid">
+    <div class="why-left">
+      <div class="section-label">Why Choose Me</div>
+      <h2 class="section-title">Built on Trust &amp; Skill</h2>
+      <p style="color:var(--muted);line-height:1.7;max-width:420px;">Every job I take on is treated with the same care and professionalism — whether it's a small repair or a full installation project.</p>
+      <ul class="why-features">
+        <li>
+          <div class="why-icon">✅</div>
+          <div>
+            <div class="why-feat-title">Certified & Experienced</div>
+            <div class="why-feat-desc">Over 10 years of hands-on experience in electrical and plumbing work across residential and commercial sites.</div>
+          </div>
+        </li>
+        <li>
+          <div class="why-icon">⏱️</div>
+          <div>
+            <div class="why-feat-title">Fast Response Times</div>
+            <div class="why-feat-desc">Emergency call-outs handled promptly. I understand that some problems simply can't wait.</div>
+          </div>
+        </li>
+        <li>
+          <div class="why-icon">🛡️</div>
+          <div>
+            <div class="why-feat-title">Safety First</div>
+            <div class="why-feat-desc">All work adheres to safety standards. I never cut corners — your home and family's safety is always the priority.</div>
+          </div>
+        </li>
+        <li>
+          <div class="why-icon">💰</div>
+          <div>
+            <div class="why-feat-title">Fair & Transparent Pricing</div>
+            <div class="why-feat-desc">No hidden fees, no surprises. You get a clear quote before any work begins.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="why-right">
+      <div class="metric-box">
+        <div class="metric-big">500+</div>
+        <div class="metric-label">Projects Completed</div>
+        <div class="metric-sub">Across residential &amp; commercial sites</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-big">10+</div>
+        <div class="metric-label">Years in the Field</div>
+        <div class="metric-sub">Electrical &amp; plumbing expertise</div>
+      </div>
+      <div class="metric-box accent-box">
+        <div class="metric-big">24 / 7</div>
+        <div class="metric-label">Emergency Availability</div>
+        <div class="metric-sub">Call, text, or WhatsApp anytime for urgent jobs</div>
+      </div>
+      <div class="metric-box" style="grid-column:span 2;">
+        <div class="metric-big">100%</div>
+        <div class="metric-label">Client Satisfaction Goal</div>
+        <div class="metric-sub">Your satisfaction is the measure of every completed job</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get in Touch</div>
+  <h2 class="section-title">Reach Out Anytime</h2>
+
+  <div class="contact-grid">
+    <div class="contact-left">
+      <p>
+        Have a job, question, or emergency? Reach Toseef directly via call, 
+        text message, or WhatsApp. Fast response guaranteed — even on weekends.
+      </p>
+      <div class="contact-cards">
+
+        <!-- CALL -->
+        <a href="tel:+9660561367986" class="contact-card call">
+          <div class="contact-icon">📞</div>
+          <div class="contact-info">
+            <div class="contact-action">Call Directly</div>
+            <div class="contact-num">+966 0561 367 986</div>
+          </div>
+          <div class="contact-arrow">→</div>
+        </a>
+
+        <!-- SMS -->
+        <a href="sms:+9660561367986" class="contact-card sms">
+          <div class="contact-icon">💬</div>
+          <div class="contact-info">
+            <div class="contact-action">Send a Text</div>
+            <div class="contact-num">+966 0561 367 986</div>
+          </div>
+          <div class="contact-arrow">→</div>
+        </a>
+
+        <!-- WHATSAPP -->
+        <a href="https://wa.me/9660561367986" target="_blank" rel="noopener" class="contact-card wp">
+          <div class="contact-icon">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+              <path d="M16 3C9.373 3 4 8.373 4 15c0 2.637.847 5.08 2.29 7.078L4 29l7.19-2.25A12.94 12.94 0 0016 28c6.627 0 12-5.373 12-12S22.627 3 16 3z" fill="#25D366"/>
+              <path d="M22.3 19.7c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.68-1.64-.93-2.24-.24-.58-.5-.5-.68-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.86 1.21 3.06c.15.2 2.09 3.2 5.06 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" fill="#fff"/>
+            </svg>
+          </div>
+          <div class="contact-info">
+            <div class="contact-action">WhatsApp</div>
+            <div class="contact-num">+966 0561 367 986</div>
+          </div>
+          <div class="contact-arrow">→</div>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <div class="info-block">
+        <div class="info-block-title">Availability & Details</div>
+        <div class="info-row">
+          <span class="info-row-label">Status</span>
+          <span class="info-row-val"><span class="avail-dot"></span>Currently Available</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row-label">Working Hours</span>
+          <span class="info-row-val">7:00 AM – 10:00 PM</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row-label">Emergency</span>
+          <span class="info-row-val">24 / 7</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row-label">Location</span>
+          <span class="info-row-val">Riyadh, Saudi Arabia</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row-label">Languages</span>
+          <span class="info-row-val">Urdu, English, Arabic</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row-label">Services</span>
+          <span class="info-row-val">Electric · Plumbing</span>
+        </div>
+      </div>
+
+      <div class="info-block" style="background:rgba(255,214,0,0.06);border-color:rgba(255,214,0,0.2);">
+        <div class="info-block-title" style="color:var(--yellow);">Quick Note</div>
+        <p style="color:#aaa;font-size:0.88rem;line-height:1.6;">
+          For fastest response, reach out via <strong style="color:#fff;">WhatsApp</strong>. 
+          Describe your issue and attach a photo if possible — this helps Toseef come fully prepared 
+          with the right tools and parts.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Toseef <span>Arif</span></div>
+  <div class="footer-copy">© 2025 Toseef Arif. All Rights Reserved.</div>
+  <div class="footer-tag">Electrician · Plumber · Professional</div>
+</footer>
+
+</body>
+</html>
